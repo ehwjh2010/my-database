@@ -34,7 +34,7 @@ globalThis.muxy = {
             if (argv.includes("--help")) {
                 return {
                     exitCode: 0,
-                    stdout: "  --dump-masking-policies\n  --column-statistics\n  --no-tablespaces\n",
+                    stdout: "  --masking-policies\n  --column-statistics\n  --no-tablespaces\n",
                     stderr: "",
                 };
             }
@@ -67,7 +67,7 @@ test("mysql dump omits GTID purged metadata and dumps in three phases", async ()
         assert.ok(dump.includes("--set-gtid-purged=OFF"));
         assert.ok(dump.includes("--single-transaction"));
         assert.ok(dump.includes("--default-character-set=utf8mb4"));
-        assert.ok(dump.includes("--skip-dump-masking-policies"));
+        assert.ok(dump.includes("--skip-masking-policies"));
         assert.ok(dump.includes("--column-statistics=0"));
         assert.ok(dump.includes("--no-tablespaces"));
     }
@@ -95,7 +95,7 @@ test("mysql per-table dump appends to the file instead of overwriting", async ()
     const dumps = calls.filter((argv) => argv[0] === "mysqldump" && argv.some((arg) => arg.startsWith("--result-file=")));
     assert.equal(dumps.length, 3);
     for (const dump of dumps)
-        assert.ok(dump.includes("--skip-dump-masking-policies"));
+        assert.ok(dump.includes("--skip-masking-policies"));
     const content = readFileSync(dumpPath, "utf8");
     const parts = content.split(/(?=DUMP:)/).filter(Boolean);
     assert.equal(parts.length, 3, `expected 3 table dumps, got: ${content}`);

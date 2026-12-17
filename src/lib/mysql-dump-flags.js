@@ -5,8 +5,8 @@ const cache = new Map();
 export function flagsFromDumpHelp(helpText) {
     const text = String(helpText || "");
     const flags = [];
-    if (text.includes("--dump-masking-policies"))
-        flags.push("--skip-dump-masking-policies");
+    if (text.includes("--masking-policies"))
+        flags.push("--skip-masking-policies");
     if (text.includes("--column-statistics"))
         flags.push("--column-statistics=0");
     if (text.includes("--no-tablespaces"))
